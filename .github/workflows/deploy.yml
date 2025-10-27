@@ -7,7 +7,7 @@ on:
 
 jobs:
   Deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # 이건 인스턴스 운영체제가 아니라 github-actions 의 구동 OS
     steps:
       - name: SSH(원격 접속)로 EC2 접속하기
         uses: appleboy/ssh-action@v1.0.3
@@ -18,7 +18,7 @@ jobs:
           key: ${{ secrets.EC2_PRIVATE_KEY }}
           script_stop: true # 아래 script 중 실패하는 명령이 하나라도 있으면 실패로 처리
           script: | # 프로젝트 경로
-            cd /home/ec2-user/cicd1
+            cd /home/${{ secrets.EC2_HOST}}/cicd1
             git pull origin main
             ./gradlew build -x test
             sudo fuser -k -n tcp 8080 || true
