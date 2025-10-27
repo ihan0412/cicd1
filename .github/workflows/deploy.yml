@@ -34,7 +34,7 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_PRIVATE_KEY }}
           source: project.jar
-          target: /home/ec2-user/app/test1/cicd1/tobe # 나중에 바뀔 파일 폴더
+          target: /home/ec2-user/cicd1/tobe # 나중에 바뀔 파일 폴더
 
       - name: SSH(원격 접속)로 EC2 접속하기
         uses: appleboy/ssh-action@v1.0.3
