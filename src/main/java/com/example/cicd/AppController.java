@@ -8,6 +8,6 @@ public class AppController {
 
     @GetMapping("/")
     public String hom(){
-        return "Hello World";
+        return "Good, Bye";
     }
 }
