@@ -51,3 +51,30 @@ jobs:
                 sudo fuser -k -n tcp 8080 || true
                 nohup java -jar project.jar > ./output.log 2>&1 &
                 rm -rf /home/ec2-user/cicd1/tobe
+
+      - name: Github Repository 파일 불러오기
+        uses: actions/checkout@v4 # 레포지토리에 저장된 코드 블러오는 라이브러리
+
+      - name : Test
+        run : |
+          ls
+          pwd
+
+# 이게 Github Actions 컴퓨터 경로구나. 이런식으로 구성했구나 간접 확인 가능. 이유는 모르고.
+
+
+# 전체 흐름
+  #         push                  빌드 파일을 전달
+  #Github ------> Github Actions --------------->  AWS EC2
+
+  #1. Github 에 push 함
+  #2. Main(특정) branch 에 커밋 푸시 됐으니 Github Actions에 적어놓은 Job 들 실행시킴
+  #    1. Github Actions에서 코드 불러옴
+  #    2. JDK 17 설치
+  #    3. 빌드
+  #3. 빌드된 JAR 파일을 SCP로 전달
+  #4. 전달된 파일을 SSH 로 EC2 접속한 다음 기존 JAR 파일 지우고 새 JAR 파일로 교체
+  #5. 실행되고 있는 서버 종료 후 새 JAR 파일 실행
+
+# SCP 는 단순 배포(전달) 수단중의 하나임. -> 이 과정을 자동화해주는 github actions 의 스크립트 내에서 사용된다
+# 그니까 SCP 는 빌드해서 주입하는 기능을 한다 -> 왜? 배포 서버 내부에서 빌드하고 주입하는거랑 서버 외부의 SCP 에서 빌드하는건 배포서버의 부하차이가 있음
